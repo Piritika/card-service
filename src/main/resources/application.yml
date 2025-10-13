@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: card-service
+
+  jpa:
+    show-sql: true
+    generate-ddl: false
+    open-in-view: off
+    hibernate:
+      ddl-auto: none
+    properties:
+      format-sql: true
+  datasource:
+    username: postgres
+    password: postgres
+    url: jdbc:postgresql://localhost:5432/card-service-db
+    driver-class-name: org.postgresql.Driver
+  liquibase:
+    enabled: true
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+
+server:
+  port: 8081

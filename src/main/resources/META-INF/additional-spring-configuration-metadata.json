@@ -1,0 +1,8 @@
+{
+  "properties": [
+    {
+      "name": "spring.datasource.flyway.enabled",
+      "type": "java.lang.String",
+      "description": "Description for spring.datasource.flyway.enabled."
+    }
+  ] }

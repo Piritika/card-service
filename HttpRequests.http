@@ -1,0 +1,120 @@
+###
+POST http://localhost:8081/api/v1/auth/register
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+
+{
+  "firstName": "Andri",
+  "lastName": "Alexeev",
+  "middleName": "Alexeevich",
+  "email": "andy@test.ru",
+  "password": "alili"
+}
+
+### ADMIN
+POST http://localhost:8081/api/v1/auth/login
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+
+{
+  "email": "petrov@test.ru",
+  "password": "alili"
+}
+
+###
+POST http://localhost:8081/api/v1/auth/login
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+
+{
+  "email": "andy@test.ru",
+  "password": "alili"
+}
+
+###
+GET http://localhost:8081/user/cards/d0b80278-fbaf-4349-b3b5-c987fcecc2a8
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJpaVZhbm92QGdhbWlsLmNvbSIsImlhdCI6MTc2MDAyNzk3OCwiZXhwIjoxNzYwMDI5NDE4fQ.-lLLJdN27-IVynCn3Ey8xEf-IqJ4Ohk61i0Th73O7KU
+
+###
+POST http://localhost:8081/api/v1/admin/createAccount
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXRyb3ZAdGVzdC5ydSIsImlhdCI6MTc2MDA5OTIxMywiZXhwIjoxNzYwMTAwNjUzfQ.hIPMBDx3NI_uV5fL94eFSMRRkPLV-YUMqRbHERq4lH4
+
+{
+  "userId": "ae79035d-9c03-490c-b783-c46178129cc6",
+  "currency": "RUB"
+}
+
+###
+GET http://localhost:8081/api/v1/user/accounts/ae79035d-9c03-490c-b783-c46178129cc6
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbmR5QHRlc3QucnUiLCJpYXQiOjE3NjAxMDIwMjgsImV4cCI6MTc2MDEwMzQ2OH0.z6l7MeHN3GrR7uOZyf0LgClwNAkVypYN7NDmsnxZJp8
+
+###
+POST http://localhost:8081/api/v1/admin/createCard
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbmR5QHRlc3QucnUiLCJpYXQiOjE3NjAxMDI4MjgsImV4cCI6MTc2MDEwNDI2OH0.Rqp30gotyxjtKsepc88O7ALjCAiyPZnCkROdnjgo-jA
+
+{
+  "userId": "ae79035d-9c03-490c-b783-c46178129cc6",
+  "accountId": "2155bad9-3b29-42e0-9e35-1a718dfff848",
+  "currency": "RUB",
+  "cardType": "VISA",
+  "cardholderName": "Andri"
+}
+
+###
+PATCH http://localhost:8081/api/v1/admin/activeCard/93c96af6-7550-4890-9d42-f9f97ddb0892
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXRyb3ZAdGVzdC5ydSIsImlhdCI6MTc2MDEwMzI2MCwiZXhwIjoxNzYwMTA0NzAwfQ.9rFbGkX61fu74sDIl_aTdRACXiOmJQ2zp8zXleuNNA0
+
+###
+GET http://localhost:8081/api/v1/user/cards/ae79035d-9c03-490c-b783-c46178129cc6
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbmR5QHRlc3QucnUiLCJpYXQiOjE3NjAxMDM2MDYsImV4cCI6MTc2MDEwNTA0Nn0.FQ697aJuKPEilOm9fDIN0yiYr-3FqJrQO68bZLr5Q5c
+
+###
+POST http://localhost:8081/api/v1/user/transfer
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbmR5QHRlc3QucnUiLCJpYXQiOjE3NjAxMDQwNDUsImV4cCI6MTc2MDEwNTQ4NX0.JJ1s-bumMoszTzS-ifKFanLAg52_8JPmucHup-NhTdc
+
+{
+  "userId": "ae79035d-9c03-490c-b783-c46178129cc6",
+  "accountIdFrom": "2155bad9-3b29-42e0-9e35-1a718dfff848",
+  "accountIdTo": "4461ae86-c0bc-41cf-b5e7-f41bad516be6",
+  "amount": "500.00"
+}
+
+###
+PATCH http://localhost:8081/api/v1/user/blockCard/93c96af6-7550-4890-9d42-f9f97ddb0892
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbmR5QHRlc3QucnUiLCJpYXQiOjE3NjAxMDQyMjEsImV4cCI6MTc2MDEwNTY2MX0.y1C3wXWgMQlZWPTrdSLopyn4lz6I_SuCzgQObsuVqlA
+
+###
+GET http://localhost:8081/api/v1/user/card/2155bad9-3b29-42e0-9e35-1a718dfff848
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbmR5QHRlc3QucnUiLCJpYXQiOjE3NjAxMDQ0NTEsImV4cCI6MTc2MDEwNTg5MX0.7dwSfDD3cAZyO612LCIf0y8LOMem7GVXTSBrjhdg5ck
+
+
