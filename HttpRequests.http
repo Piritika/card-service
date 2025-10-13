@@ -1,4 +1,4 @@
-###
+### Register user
 POST http://localhost:8081/api/v1/auth/register
 Accept: */*
 Content-Type: application/json
@@ -116,5 +116,12 @@ Accept: */*
 Content-Type: application/json
 Cache-Control: no-cache
 Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJhbmR5QHRlc3QucnUiLCJpYXQiOjE3NjAxMDQ0NTEsImV4cCI6MTc2MDEwNTg5MX0.7dwSfDD3cAZyO612LCIf0y8LOMem7GVXTSBrjhdg5ck
+
+###
+DELETE http://localhost:8081/api/v1/admin/deleteCard/93c96af6-7550-4890-9d42-f9f97ddb0892
+Accept: */*
+Content-Type: application/json
+Cache-Control: no-cache
+Authorization: Bearer eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJwZXRyb3ZAdGVzdC5ydSIsImlhdCI6MTc2MDM0NDQ0NSwiZXhwIjoxNzYwMzQ1ODg1fQ.37Rk5J3W7VgoqeEFYvLGf3HhtFOBtSWs1nNWxD5Jyic
 
 

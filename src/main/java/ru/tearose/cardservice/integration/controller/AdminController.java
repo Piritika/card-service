@@ -55,4 +55,15 @@ public class AdminController {
         return new ResponseEntity<>(HttpStatus.OK);
     }
 
+    @DeleteMapping("/deleteCard/{cardId}")
+    public ResponseEntity<Void> deleteCard (@PathVariable(name = "cardId") UUID cardId) {
+        log.info("deleteCard request cardId: {}", cardId);
+
+        adminService.deleteCard(cardId);
+        log.info("deleteCard response OK");
+        MDC.clear();
+
+        return new ResponseEntity<>(HttpStatus.OK);
+    }
+
 }

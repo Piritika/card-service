@@ -30,7 +30,6 @@ import java.util.UUID;
 @RequiredArgsConstructor
 public class AdminServiceImpl implements AdminService {
 
-    private final UserService userService;
     private final CryptoService cryptoService;
     private final CardNumberGenerate cardNumberGenerate;
     private final CardCvvGenerate cardCvvGenerate;
@@ -38,6 +37,17 @@ public class AdminServiceImpl implements AdminService {
     private final CardDomainService cardDomainService;
     private final UserDomainService userDomainService;
     private final AccountDomainService accountDomainService;
+
+    @Override
+    public void deleteCard(UUID cardId) {
+        try {
+            Card card = cardDomainService.findById(cardId);
+            cardDomainService.deleteCard(card);
+        } catch (Exception e) {
+            log.error("AdminServiceImpl.deleteCard error: ", e);
+            throw e;
+        }
+    }
 
     @Override
     public void addNewCard(CreateCardRequestDto request) {

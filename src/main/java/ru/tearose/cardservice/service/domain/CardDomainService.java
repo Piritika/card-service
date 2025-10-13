@@ -18,4 +18,6 @@ public interface CardDomainService {
     Card findById(UUID cardId);
 
     void blockCard(UUID cardId);
+
+    void deleteCard(Card card);
 }

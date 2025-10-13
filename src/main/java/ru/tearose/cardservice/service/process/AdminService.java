@@ -7,6 +7,8 @@ import java.util.UUID;
 
 public interface AdminService {
 
+    void deleteCard (UUID cardId);
+
     void addNewCard(CreateCardRequestDto request);
 
     void activeClientCard(UUID clientCardId);

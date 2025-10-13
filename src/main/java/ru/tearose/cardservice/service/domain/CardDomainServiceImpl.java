@@ -56,6 +56,11 @@ public class CardDomainServiceImpl implements CardDomainService {
     }
 
     @Override
+    public void deleteCard(Card card) {
+        cardRepository.delete(card);
+    }
+
+    @Override
     @Transactional
     public Card save(Card card) {
 
